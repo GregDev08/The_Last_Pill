@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ley de IA de la UE · Guía Práctica para Devs de IA</title>
+  <meta name="description" content="Guía práctica e interactiva en español sobre la Ley de IA de la Unión Europea: niveles de riesgo, responsabilidades, calendario y diagnóstico de proyectos." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="Ley de IA de la UE · Guía Práctica para Devs de IA" />
+  <meta property="og:description" content="Explora los niveles de riesgo, responsabilidades, fechas clave y obligaciones de la Ley de IA europea con esta infografía interactiva." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237C3AED'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='white'%3EAI%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Plus Jakarta Sans e Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            lavender: {
+              50: '#FAF8FF',
+              100: '#F5F3FF',
+              200: '#EDE9FE',
+              300: '#DDD6FE',
+              400: '#C4B5FD',
+              500: '#A78BFA',
+              600: '#7C3AED',
+              700: '#6D28D9',
+              800: '#4C1D95',
+              900: '#2E1065',
+              950: '#1E1B4B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8FF;
+      color: #1E1B4B;
+      overflow-x: hidden;
+    }
+
+    .hero-reveal,
+    .reveal-card,
+    .timeline-item {
+      opacity: 1;
+    }
+
+    /* Fondo decorativo suave estilo Somos F5 */
+    .bg-mesh-lavender {
+      background-color: #FAF8FF;
+      background-image:
+        radial-gradient(at 12% 10%, rgba(196, 181, 253, 0.35) 0px, transparent 52%),
+        radial-gradient(at 88% 18%, rgba(167, 139, 250, 0.25) 0px, transparent 48%),
+        radial-gradient(at 50% 80%, rgba(237, 233, 254, 0.65) 0px, transparent 60%);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(196, 181, 253, 0.45);
+      box-shadow: 0 12px 32px -10px rgba(76, 29, 149, 0.08);
+    }
+
+    .glass-card-strong {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(167, 139, 250, 0.5);
+      box-shadow: 0 20px 45px -15px rgba(46, 16, 101, 0.14);
+    }
+
+    /* Pirámide interactiva */
+    .pyramid-tier {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s ease,
+                  opacity 0.35s ease,
+                  filter 0.35s ease;
+      cursor: pointer;
+    }
+
+    .pyramid-tier.is-active {
+      transform: scale(1.04) translateY(-2px);
+      z-index: 20;
+    }
+
+    .pyramid-tier.is-dimmed {
+      opacity: 0.52;
+      filter: saturate(0.75);
+    }
+
+    /* Custom scrollbar suave */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F5F3FF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C4B5FD;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7C3AED;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-mesh-lavender antialiased selection:bg-lavender-300 selection:text-lavender-950">
+
+  <!-- Barra de progreso superior fija -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1.5 bg-lavender-200/80 backdrop-blur-sm no-print">
+    <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-lavender-500 via-lavender-600 to-fuchsia-600 rounded-r-full transition-[width] duration-75"></div>
+  </div>
+
+  <!-- Barra de navegación superior flotante -->
+  <header class="sticky top-1.5 z-40 mx-auto max-w-6xl px-4 pt-3 no-print">
+    <nav class="glass-card rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3">
+      <a href="#inicio" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-lavender-600 to-lavender-900 text-white font-display font-bold text-sm flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          AI
+        </span>
+        <div class="leading-tight">
+          <span class="font-display font-bold text-sm text-lavender-950 block">EU AI Act · Guía Dev</span>
+          <span class="text-[11px] text-lavender-700 font-medium hidden sm:block">Bootcamp Desarrollo de IA</span>
+        </div>
+      </a>
+
+      <div class="hidden md:flex items-center gap-1 bg-lavender-100/80 p-1 rounded-xl border border-lavender-200">
+        <a href="#roles" data-nav="roles" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-semibold text-lavender-800 hover:text-lavender-950 transition-colors">1. Roles</a>
+        <a href="#piramide" data-nav="piramide" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-semibold text-lavender-800 hover:text-lavender-950 transition-colors">2. Niveles de Riesgo</a>
+        <a href="#roadmap" data-nav="roadmap" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-semibold text-lavender-800 hover:text-lavender-950 transition-colors">3. Hoja de Ruta</a>
+        <a href="#checklist" data-nav="checklist" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-semibold text-lavender-800 hover:text-lavender-950 transition-colors">4. Test Proyecto</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-lavender-200/80 text-lavender-900">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          Act. Dic 2026
+        </span>
+        <button onclick="window.print()" title="Guardar o imprimir infografía" class="p-2 rounded-xl bg-lavender-100 hover:bg-lavender-200 text-lavender-800 transition-colors text-xs font-semibold flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span class="hidden sm:inline">PDF</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Navegación lateral de puntos (Desktop) -->
+  <aside aria-label="Progreso de secciones" class="fixed right-5 top-1/2 -translate-y-1/2 z-30 hidden xl:flex flex-col gap-3 no-print">
+    <a href="#inicio" data-dot="inicio" class="side-dot group flex items-center justify-end gap-2">
+      <span class="opacity-0 group-hover:opacity-100 transition-opacity text-[11px] font-semibold bg-lavender-950 text-white px-2 py-0.5 rounded-md">Inicio</span>
+      <span class="w-2.5 h-2.5 rounded-full bg-lavender-400 transition-all"></span>
+    </a>
+    <a href="#roles" data-dot="roles" class="side-dot group flex items-center justify-end gap-2">
+      <span class="opacity-0 group-hover:opacity-100 transition-opacity text-[11px] font-semibold bg-lavender-950 text-white px-2 py-0.5 rounded-md">Roles Dev</span>
+      <span class="w-2.5 h-2.5 rounded-full bg-lavender-300 transition-all"></span>
+    </a>
+    <a href="#piramide" data-dot="piramide" class="side-dot group flex items-center justify-end gap-2">
+      <span class="opacity-0 group-hover:opacity-100 transition-opacity text-[11px] font-semibold bg-lavender-950 text-white px-2 py-0.5 rounded-md">Pirámide Riesgo</span>
+      <span class="w-2.5 h-2.5 rounded-full bg-lavender-300 transition-all"></span>
+    </a>
+    <a href="#roadmap" data-dot="roadmap" class="side-dot group flex items-center justify-end gap-2">
+      <span class="opacity-0 group-hover:opacity-100 transition-opacity text-[11px] font-semibold bg-lavender-950 text-white px-2 py-0.5 rounded-md">Fechas Clave</span>
+      <span class="w-2.5 h-2.5 rounded-full bg-lavender-300 transition-all"></span>
+    </a>
+    <a href="#checklist" data-dot="checklist" class="side-dot group flex items-center justify-end gap-2">
+      <span class="opacity-0 group-hover:opacity-100 transition-opacity text-[11px] font-semibold bg-lavender-950 text-white px-2 py-0.5 rounded-md">Diagnóstico</span>
+      <span class="w-2.5 h-2.5 rounded-full bg-lavender-300 transition-all"></span>
+    </a>
+  </aside>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pb-24">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="inicio" class="pt-10 pb-16 md:pt-16 md:pb-24">
+      <div class="text-center max-w-3xl mx-auto">
+        <div class="hero-reveal inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-lavender-200/80 border border-lavender-300 text-lavender-900 text-xs font-semibold mb-6">
+          <span>🇪🇺 Reglamento (UE) 2024/1689</span>
+          <span class="text-lavender-500">•</span>
+          <span class="text-lavender-700">+ Ómnibus Digital 2026/1744</span>
+        </div>
+
+        <h1 class="hero-reveal font-display font-extrabold text-3xl sm:text-5xl md:text-6xl tracking-tight text-lavender-950 leading-[1.12]">
+          El Marco Regulatorio de la
+          <span class="bg-gradient-to-r from-lavender-600 via-purple-600 to-fuchsia-600 bg-clip-text text-transparent">
+            Ley de IA Europea
+          </span>
+        </h1>
+
+        <p class="hero-reveal mt-5 text-base sm:text-lg text-lavender-900/80 leading-relaxed max-w-2xl mx-auto">
+          Introducción práctica y sin jerga legal para quienes construimos productos con Inteligencia Artificial.
+          La regla de oro es simple: <strong class="text-lavender-950 font-semibold">no regula la tecnología por sí sola, regula el riesgo de su uso</strong>.
+        </p>
+
+        <div class="hero-reveal mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a href="#piramide" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-lavender-600 to-lavender-800 hover:from-lavender-700 hover:to-lavender-900 text-white font-semibold text-sm shadow-lg shadow-lavender-600/25 transition-all hover:-translate-y-0.5">
+            Explorar niveles de riesgo ↓
+          </a>
+          <a href="#checklist" class="px-6 py-3 rounded-2xl glass-card hover:bg-white text-lavender-900 font-semibold text-sm transition-all hover:-translate-y-0.5">
+            Evaluar mi proyecto de IA
+          </a>
+        </div>
+      </div>
+
+      <!-- 3 Métricas Rápidas -->
+      <div class="hero-reveal mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
+        <div class="glass-card rounded-3xl p-5 text-center">
+          <div class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-lavender-200 text-lavender-700 font-display font-extrabold text-lg mb-2">
+            4
+          </div>
+          <h2 class="font-display font-bold text-xl text-lavender-950">Niveles de Riesgo</h2>
+          <p class="text-xs sm:text-sm text-lavender-800/80 mt-1">
+            De uso libre sin cargas extra hasta sistemas totalmente prohibidos.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-5 text-center">
+          <div class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-lavender-200 text-lavender-700 font-display font-extrabold text-lg mb-2">
+            🌍
+          </div>
+          <h2 class="font-display font-bold text-xl text-lavender-950">Alcance Global</h2>
+          <p class="text-xs sm:text-sm text-lavender-800/80 mt-1">
+            Si tu app o modelo se usa dentro de la UE, la ley te aplica aunque despliegues fuera.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-5 text-center">
+          <div class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-lavender-200 text-lavender-700 font-display font-extrabold text-lg mb-2">
+            7%
+          </div>
+          <h2 class="font-display font-bold text-xl text-lavender-950">Hasta 35M € o 7%</h2>
+          <p class="text-xs sm:text-sm text-lavender-800/80 mt-1">
+            Sanción máxima por prácticas prohibidas (proporcional para pymes y startups).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BLOQUE 1: ROLES EN MODO DEV ==================== -->
+    <section id="roles" class="py-14 md:py-20 scroll-mt-16">
+      <div class="section-header mb-10 text-center max-w-2xl mx-auto">
+        <span class="text-xs font-bold uppercase tracking-wider text-lavender-600 bg-lavender-200/70 px-3 py-1 rounded-full">
+          Bloque 01 · ¿Dónde encajas tú?
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-lavender-950 mt-3">
+          ¿A quién afecta? Roles traducidos a código
+        </h2>
+        <p class="text-sm sm:text-base text-lavender-900/75 mt-2">
+          La ley reparte responsabilidades según lo que haces en el pipeline de desarrollo. Haz clic en cada perfil para ver tu ejemplo práctico.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Rol 1: Proveedor -->
+        <article onclick="selectRole('provider')" id="role-card-provider" class="role-card reveal-card glass-card-strong rounded-3xl p-6 cursor-pointer border-2 border-lavender-600 transition-all hover:-translate-y-1">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-lavender-600 to-lavender-800 text-white flex items-center justify-center text-xl shadow-md">
+              🧠
+            </span>
+            <span class="text-[11px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full bg-lavender-200 text-lavender-900">
+              Mayor responsabilidad
+            </span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-lavender-950">Proveedor (Provider)</h3>
+          <p class="text-sm text-lavender-900/80 mt-2 leading-relaxed">
+            Quien <strong>desarrolla, entrena o empaqueta</strong> un sistema o modelo de IA y lo pone en el mercado con su propio nombre o marca.
+          </p>
+          <div class="mt-4 pt-4 border-t border-lavender-200/80 text-xs text-lavender-800">
+            <span class="font-semibold text-lavender-950">En lenguaje dev:</span> Entrenas un modelo propio, haces fine-tuning profundo y lo publicas como producto/API.
+          </div>
+        </article>
+
+        <!-- Rol 2: Deployer -->
+        <article onclick="selectRole('deployer')" id="role-card-deployer" class="role-card reveal-card glass-card rounded-3xl p-6 cursor-pointer border-2 border-transparent hover:border-lavender-400 transition-all hover:-translate-y-1">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-12 h-12 rounded-2xl bg-lavender-200 text-lavender-800 flex items-center justify-center text-xl">
+              🚀
+            </span>
+            <span class="text-[11px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full bg-purple-100 text-purple-800">
+              El más habitual
+            </span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-lavender-950">Responsable de Despliegue</h3>
+          <p class="text-sm text-lavender-900/80 mt-2 leading-relaxed">
+            Quien <strong>integra y utiliza</strong> un sistema de IA bajo su propia autoridad en un flujo real (salvo uso puramente personal).
+          </p>
+          <div class="mt-4 pt-4 border-t border-lavender-200/80 text-xs text-lavender-800">
+            <span class="font-semibold text-lavender-950">En lenguaje dev:</span> Conectas la API de OpenAI/Mistral/Anthropic a tu app web o automatización interna.
+          </div>
+        </article>
+
+        <!-- Rol 3: Importador / Distribuidor -->
+        <article onclick="selectRole('distributor')" id="role-card-distributor" class="role-card reveal-card glass-card rounded-3xl p-6 cursor-pointer border-2 border-transparent hover:border-lavender-400 transition-all hover:-translate-y-1">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-12 h-12 rounded-2xl bg-lavender-200 text-lavender-800 flex items-center justify-center text-xl">
+              📦
+            </span>
+            <span class="text-[11px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800">
+              Cadena de suministro
+            </span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-lavender-950">Importador / Distribuidor</h3>
+          <p class="text-sm text-lavender-900/80 mt-2 leading-relaxed">
+            Quien trae a la UE un sistema de IA creado fuera o lo revende/distribuye dentro del mercado europeo sin modificarlo.
+          </p>
+          <div class="mt-4 pt-4 border-t border-lavender-200/80 text-xs text-lavender-800">
+            <span class="font-semibold text-lavender-950">En lenguaje dev:</span> Ojo: si rebrandes o modificas sustancialmente un sistema de alto riesgo, ¡pasas a ser Proveedor!
+          </div>
+        </article>
+      </div>
+
+      <!-- Panel dinámico de detalle del rol -->
+      <div id="role-detail-banner" class="mt-6 glass-card rounded-3xl p-5 sm:p-6 border border-lavender-300 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <span id="role-detail-badge" class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-lavender-600 text-white mb-1.5">
+            Tu deber clave como Proveedor
+          </span>
+          <p id="role-detail-text" class="text-sm sm:text-base text-lavender-950 font-medium">
+            Si creas un sistema de Alto Riesgo o un modelo GPAI, debes documentar cómo funciona, evaluar sesgos, garantizar ciberseguridad y facilitar instrucciones claras a quienes integren tu tecnología.
+          </p>
+        </div>
+        <div class="shrink-0 bg-lavender-100 px-4 py-2.5 rounded-2xl border border-lavender-200 text-xs text-lavender-900">
+          <span class="font-bold block text-lavender-700">Art. 4 · Alfabetización IA</span>
+          Obligatorio formar a tu equipo sobre cómo usar la IA de forma segura.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BLOQUE 2: PIRÁMIDE DE RIESGOS (GSAP APPLE SCROLL-TELLING) ==================== -->
+    <section id="piramide" class="py-14 md:py-20 scroll-mt-14">
+      <div class="section-header mb-10 text-center max-w-3xl mx-auto">
+        <span class="text-xs font-bold uppercase tracking-wider text-lavender-600 bg-lavender-200/70 px-3 py-1 rounded-full">
+          Bloque 02 · El corazón de la ley
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-lavender-950 mt-3">
+          La Pirámide de Riesgos
+        </h2>
+        <p class="text-sm sm:text-base text-lavender-900/75 mt-2">
+          Haz scroll suave para recorrer cada nivel automáticamente o haz clic directamente sobre cualquier escalón de la pirámide.
+        </p>
+      </div>
+
+      <!-- Contenedor Pinned / Sticky estilo Apple -->
+      <div id="pyramid-pin-wrapper" class="glass-card-strong rounded-[2rem] p-5 sm:p-8 lg:p-10 border border-lavender-300/80">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+          <!-- Columna Izquierda: Pirámide Visual Interactiva (5 cols) -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center">
+            <div class="w-full max-w-sm flex flex-col items-center gap-2.5 select-none">
+
+              <!-- Nivel 0: Inaceptable -->
+              <button type="button" onclick="activateRiskLevel(0)" data-tier="0"
+                class="pyramid-tier is-active w-[56%] py-3.5 px-3 rounded-t-3xl rounded-b-xl bg-gradient-to-r from-rose-500 to-red-500 text-white text-center shadow-lg shadow-rose-500/25 border border-rose-300">
+                <span class="block text-[10px] uppercase tracking-wider font-bold opacity-90">Nivel 1 · Vetado</span>
+                <span class="font-display font-extrabold text-xs sm:text-sm">🚫 Riesgo Inaceptable</span>
+              </button>
+
+              <!-- Nivel 1: Alto Riesgo -->
+              <button type="button" onclick="activateRiskLevel(1)" data-tier="1"
+                class="pyramid-tier w-[72%] py-4 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white text-center shadow-md shadow-amber-500/20 border border-amber-300">
+                <span class="block text-[10px] uppercase tracking-wider font-bold opacity-90">Nivel 2 · Regulación estricta</span>
+                <span class="font-display font-extrabold text-sm sm:text-base">⚠️ Alto Riesgo</span>
+              </button>
+
+              <!-- Nivel 2: Transparencia -->
+              <button type="button" onclick="activateRiskLevel(2)" data-tier="2"
+                class="pyramid-tier w-[86%] py-4 px-4 rounded-xl bg-gradient-to-r from-lavender-600 to-purple-600 text-white text-center shadow-md shadow-lavender-600/20 border border-lavender-300">
+                <span class="block text-[10px] uppercase tracking-wider font-bold opacity-90">Nivel 3 · Avisar al usuario</span>
+                <span class="font-display font-extrabold text-sm sm:text-base">👁️ Riesgo de Transparencia</span>
+              </button>
+
+              <!-- Nivel 3: Riesgo Mínimo -->
+              <button type="button" onclick="activateRiskLevel(3)" data-tier="3"
+                class="pyramid-tier w-full py-4 px-4 rounded-t-xl rounded-b-3xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-center shadow-md shadow-emerald-500/20 border border-emerald-300">
+                <span class="block text-[10px] uppercase tracking-wider font-bold opacity-90">Nivel 4 · La gran mayoría</span>
+                <span class="font-display font-extrabold text-sm sm:text-base">✅ Riesgo Mínimo o Nulo</span>
+              </button>
+            </div>
+
+            <!-- Indicador de progreso del recorrido de la pirámide -->
+            <div class="mt-6 flex items-center gap-2">
+              <button onclick="activateRiskLevel(0)" class="tier-dot w-7 h-2 rounded-full bg-lavender-600 transition-all" aria-label="Nivel 1"></button>
+              <button onclick="activateRiskLevel(1)" class="tier-dot w-2.5 h-2 rounded-full bg-lavender-300 transition-all" aria-label="Nivel 2"></button>
+              <button onclick="activateRiskLevel(2)" class="tier-dot w-2.5 h-2 rounded-full bg-lavender-300 transition-all" aria-label="Nivel 3"></button>
+              <button onclick="activateRiskLevel(3)" class="tier-dot w-2.5 h-2 rounded-full bg-lavender-300 transition-all" aria-label="Nivel 4"></button>
+            </div>
+            <span class="text-[11px] text-lavender-700 mt-2 font-medium">
+              Usa el scroll o pulsa cada escalón
+            </span>
+          </div>
+
+          <!-- Columna Derecha: Tarjeta de Detalle Dinámica (7 cols) -->
+          <div class="lg:col-span-7">
+            <div id="risk-detail-panel" class="rounded-3xl bg-lavender-50/90 border border-lavender-200 p-6 sm:p-8 transition-all">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span id="risk-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700">
+                  Prohibido desde feb 2025 (+ ampliación dic 2026)
+                </span>
+                <span id="risk-code-tag" class="text-xs font-mono text-lavender-700 bg-white px-2.5 py-1 rounded-lg border border-lavender-200">
+                  Art. 5 · Prácticas Prohibidas
+                </span>
+              </div>
+
+              <h3 id="risk-title" class="font-display font-extrabold text-2xl sm:text-3xl text-lavender-950">
+                🚫 Riesgo Inaceptable
+              </h3>
+
+              <p id="risk-summary" class="mt-3 text-sm sm:text-base text-lavender-900/85 leading-relaxed">
+                Sistemas que atentan contra derechos fundamentales, manipulan el comportamiento o clasifican a las personas de forma discriminatoria. No se pueden desarrollar ni desplegar en la UE.
+              </p>
+
+              <!-- Ejemplos concretos de Bootcamp / Dev -->
+              <div class="mt-5 bg-white rounded-2xl p-4 border border-lavender-200/80">
+                <span class="text-xs font-bold uppercase tracking-wider text-lavender-600 block mb-2">
+                  💻 Ejemplos en proyectos de IA:
+                </span>
+                <ul id="risk-examples" class="space-y-2 text-xs sm:text-sm text-lavender-950">
+                  <li class="flex items-start gap-2">
+                    <span class="text-rose-500 font-bold">✕</span>
+                    <span>App de cámara en oficina o aula que detecta emociones para evaluar rendimiento o atención.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-rose-500 font-bold">✕</span>
+                    <span>Generador de deepfakes íntimos no consentidos o scraping masivo de rostros en redes sociales.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-rose-500 font-bold">✕</span>
+                    <span>Sistema de "social scoring" ciudadano o manipulación subliminal de usuarios vulnerables.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Qué exige al dev -->
+              <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-lavender-200">
+                <div>
+                  <span class="text-[11px] font-bold uppercase text-lavender-700 block">Regla para tu repositorio</span>
+                  <span id="risk-action" class="text-xs sm:text-sm font-semibold text-lavender-950">
+                    Descartar la idea desde el diseño. Ninguna medida técnica lo hace legal.
+                  </span>
+                </div>
+                <div class="flex gap-2 shrink-0">
+                  <button type="button" onclick="stepRiskLevel(-1)" class="px-3 py-2 rounded-xl bg-white hover:bg-lavender-100 border border-lavender-200 text-lavender-900 text-xs font-bold transition-colors">
+                    ← Anterior
+                  </button>
+                  <button type="button" onclick="stepRiskLevel(1)" class="px-3 py-2 rounded-xl bg-lavender-700 hover:bg-lavender-800 text-white text-xs font-bold transition-colors">
+                    Siguiente →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BLOQUE 3: HOJA DE RUTA Y FECHAS CLAVE (2024 - 2028) ==================== -->
+    <section id="roadmap" class="py-14 md:py-20 scroll-mt-16">
+      <div class="section-header mb-8 text-center max-w-3xl mx-auto">
+        <span class="text-xs font-bold uppercase tracking-wider text-lavender-600 bg-lavender-200/70 px-3 py-1 rounded-full">
+          Bloque 03 · Calendario actualizado (incluye Ómnibus Digital 2026)
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-lavender-950 mt-3">
+          Hoja de Ruta de Aplicación (2024–2028)
+        </h2>
+        <p class="text-sm sm:text-base text-lavender-900/75 mt-2">
+          La ley no entró de golpe. Filtra qué normas <strong>ya están activas hoy (diciembre 2026)</strong> y qué plazos se ajustaron para Alto Riesgo.
+        </p>
+
+        <!-- Filtros de la línea de tiempo -->
+        <div class="mt-6 inline-flex flex-wrap justify-center gap-1.5 bg-lavender-200/70 p-1.5 rounded-2xl border border-lavender-300">
+          <button type="button" onclick="filterTimeline('all')" data-tl-filter="all" class="tl-filter-btn px-4 py-1.5 rounded-xl text-xs font-bold bg-lavender-700 text-white shadow-sm transition-all">
+            Todos los hitos (7)
+          </button>
+          <button type="button" onclick="filterTimeline('active')" data-tl-filter="active" class="tl-filter-btn px-4 py-1.5 rounded-xl text-xs font-bold text-lavender-900 hover:bg-white/60 transition-all">
+            ✅ Ya en vigor (5)
+          </button>
+          <button type="button" onclick="filterTimeline('upcoming')" data-tl-filter="upcoming" class="tl-filter-btn px-4 py-1.5 rounded-xl text-xs font-bold text-lavender-900 hover:bg-white/60 transition-all">
+            ⏳ Próximos plazos (2)
+          </button>
+        </div>
+      </div>
+
+      <!-- Línea de tiempo vertical limpia -->
+      <div class="relative max-w-4xl mx-auto pl-6 sm:pl-0">
+        <!-- Eje central en desktop / izquierdo en móvil -->
+        <div class="absolute left-2.5 sm:left-1/2 top-2 bottom-2 w-0.5 bg-gradient-to-b from-lavender-400 via-lavender-600 to-lavender-300 sm:-translate-x-1/2"></div>
+
+        <div id="timeline-container" class="space-y-6">
+
+          <!-- Hito 1 -->
+          <div data-status="active" class="timeline-item relative sm:grid sm:grid-cols-2 sm:gap-8 items-center">
+            <span class="absolute -left-[22px] sm:left-1/2 top-5 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-lavender-100 sm:-translate-x-1/2"></span>
+            <div class="sm:text-right sm:pr-4">
+              <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 mb-1">
+                Ya en vigor · 1 Ago 2024
+              </span>
+              <h3 class="font-display font-bold text-lg text-lavender-950">Entrada en vigor oficial</h3>
+            </div>
+            <div class="glass-card rounded-2xl p-4 mt-2 sm:mt-0">
+              <p class="text-xs sm:text-sm text-lavender-900/85">
+                Se publica el Reglamento (UE) 2024/1689 y arranca la cuenta atrás escalonada para empresas, desarrolladores y organismos europeos.
+              </p>
+            </div>
+          </div>
+
+          <!-- Hito 2 -->
+          <div data-status="active" class="timeline-item relative sm:grid sm:grid-cols-2 sm:gap-8 items-center">
+            <span class="absolute -left-[22px] sm:left-1/2 top-5 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-lavender-100 sm:-translate-x-1/2"></span>
+            <div class="sm:order-2 sm:pl-4">
+              <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 mb-1">
+                Ya en vigor · 2 Feb 2025
+              </span>
+              <h3 class="font-display font-bold text-lg text-lavender-950">Prohibiciones y Alfabetización IA</h3>
+            </div>
+            <div class="glass-card rounded-2xl p-4 mt-2 sm:mt-0 sm:order-1 sm:text-right">
+              <p class="text-xs sm:text-sm text-lavender-900/85">
+                Quedan vetados los sistemas de riesgo inaceptable (art. 5) y entra en vigor el <strong>art. 4</strong>: las organizaciones deben garantizar formación suficiente en IA a su personal.
+              </p>
+            </div>
+          </div>
+
+          <!-- Hito 3 -->
+          <div data-status="active" class="timeline-item relative sm:grid sm:grid-cols-2 sm:gap-8 items-center">
+            <span class="absolute -left-[22px] sm:left-1/2 top-5 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-lavender-100 sm:-translate-x-1/2"></span>
+            <div class="sm:text-right sm:pr-4">
+              <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 mb-1">
+                Ya en vigor · 2 Ago 2025
+              </span>
+              <h3 class="font-display font-bold text-lg text-lavender-950">Modelos GPAI y Gobernanza</h3>
+            </div>
+            <div class="glass-card rounded-2xl p-4 mt-2 sm:mt-0">
+              <p class="text-xs sm:text-sm text-lavender-900/85">
+                Aplican las reglas para modelos de IA de uso general (LLMs fundacionales): transparencia sobre datos de entrenamiento, derechos de autor y ficha técnica para integradores.
+              </p>
+            </div>
+          </div>
+
+          <!-- Hito 4 -->
+          <div data-status="active" class="timeline-item relative sm:grid sm:grid-cols-2 sm:gap-8 items-center">
+            <span class="absolute -left-[22px] sm:left-1/2 top-5 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-lavender-100 sm:-translate-x-1/2"></span>
+            <div class="sm:order-2 sm:pl-4">
+              <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 mb-1">
+                Ya en vigor · 2 Ago 2026
+              </span>
+              <h3 class="font-display font-bold text-lg text-lavender-950">Obligaciones de Transparencia (Art. 50)</h3>
+            </div>
+            <div class="glass-card rounded-2xl p-4 mt-2 sm:mt-0 sm:order-1 sm:text-right">
+              <p class="text-xs sm:text-sm text-lavender-900/85">
+                Los chatbots deben informar que son una IA, y el contenido sintético (audio, imagen, vídeo y texto informativo) debe llevar marcado técnico legible por máquina y aviso visible en deepfakes.
+              </p>
+            </div>
+          </div>
+
+          <!-- Hito 5 (Reciente: 2 Dic 2026) -->
+          <div data-status="active" class="timeline-item relative sm:grid sm:grid-cols-2 sm:gap-8 items-center">
+            <span class="absolute -left-[22px] sm:left-1/2 top-5 w-4 h-4 rounded-full bg-lavender-600 ring-4 ring-lavender-200 sm:-translate-x-1/2"></span>
+            <div class="sm:text-right sm:pr-4">
+              <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-lavender-600 text-white mb-1">
+                Recién activado · 2 Dic 2026
+              </span>
+              <h3 class="font-display font-bold text-lg text-lavender-950">Ómnibus Digital (UE) 2026/1744</h3>
+            </div>
+            <div class="glass-card-strong rounded-2xl p-4 mt-2 sm:mt-0 border border-lavender-400">
+              <p class="text-xs sm:text-sm text-lavender-950">
+                Entran en vigor las nuevas prohibiciones sobre deepfakes íntimos sin consentimiento/CSAM, vence el plazo transitorio de marcado sintético en sistemas previos y se reajustan las fechas de Alto Riesgo.
+              </p>
+            </div>
+          </div>
+
+          <!-- Hito 6 -->
+          <div data-status="upcoming" class="timeline-item relative sm:grid sm:grid-cols-2 sm:gap-8 items-center">
+            <span class="absolute -left-[22px] sm:left-1/2 top-5 w-4 h-4 rounded-full bg-amber-500 ring-4 ring-lavender-100 sm:-translate-x-1/2"></span>
+            <div class="sm:order-2 sm:pl-4">
+              <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 mb-1">
+                Próximo hito · 2 Dic 2027
+              </span>
+              <h3 class="font-display font-bold text-lg text-lavender-950">Alto Riesgo · Casos de Uso (Anexo III)</h3>
+            </div>
+            <div class="glass-card rounded-2xl p-4 mt-2 sm:mt-0 sm:order-1 sm:text-right">
+              <p class="text-xs sm:text-sm text-lavender-900/85">
+                Exigencia plena para sistemas de IA usados en selección de personal (RRHH), educación, scoring financiero, servicios esenciales y biometría permitida.
+              </p>
+            </div>
+          </div>
+
+          <!-- Hito 7 -->
+          <div data-status="upcoming" class="timeline-item relative sm:grid sm:grid-cols-2 sm:gap-8 items-center">
+            <span class="absolute -left-[22px] sm:left-1/2 top-5 w-4 h-4 rounded-full bg-amber-500 ring-4 ring-lavender-100 sm:-translate-x-1/2"></span>
+            <div class="sm:text-right sm:pr-4">
+              <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 mb-1">
+                Próximo hito · 2 Ago 2028
+              </span>
+              <h3 class="font-display font-bold text-lg text-lavender-950">Alto Riesgo · Productos Regulados (Anexo I)</h3>
+            </div>
+            <div class="glass-card rounded-2xl p-4 mt-2 sm:mt-0">
+              <p class="text-xs sm:text-sm text-lavender-900/85">
+                Aplicación para sistemas de IA que funcionan como componente de seguridad dentro de productos regulados por la UE (dispositivos médicos, maquinaria, automoción, juguetes).
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BLOQUE 4: CHECKLIST INTERACTIVO DE PROYECTO ==================== -->
+    <section id="checklist" class="py-14 md:py-20 scroll-mt-16">
+      <div class="section-header mb-10 text-center max-w-2xl mx-auto">
+        <span class="text-xs font-bold uppercase tracking-wider text-lavender-600 bg-lavender-200/70 px-3 py-1 rounded-full">
+          Bloque 04 · Ponlo a prueba
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-lavender-950 mt-3">
+          Diagnóstico Rápido para tu Proyecto
+        </h2>
+        <p class="text-sm sm:text-base text-lavender-900/75 mt-2">
+          Marca qué hace la aplicación o modelo que estás desarrollando en el Bootcamp para ver qué te pide la Ley de IA.
+        </p>
+      </div>
+
+      <div class="glass-card-strong rounded-[2rem] p-6 sm:p-8 border border-lavender-300 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Casillas de selección (7 cols) -->
+        <div class="lg:col-span-7 space-y-3">
+          <label class="flex items-start gap-3.5 p-4 rounded-2xl bg-white/90 hover:bg-lavender-100/70 border border-lavender-200 cursor-pointer transition-colors">
+            <input type="checkbox" id="chk-prohibited" onchange="evaluateProject()" class="mt-1 w-5 h-5 rounded accent-lavender-700 cursor-pointer" />
+            <div>
+              <span class="font-display font-bold text-sm sm:text-base text-lavender-950 block">
+                Evalúa emociones en trabajo/escuela o crea puntuación social / deepfakes sin consentimiento
+              </span>
+              <span class="text-xs text-lavender-800/80">
+                Ej. webcam que puntúa si un alumno está atento o clonación de voz/imagen íntima sin permiso.
+              </span>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3.5 p-4 rounded-2xl bg-white/90 hover:bg-lavender-100/70 border border-lavender-200 cursor-pointer transition-colors">
+            <input type="checkbox" id="chk-highrisk" onchange="evaluateProject()" class="mt-1 w-5 h-5 rounded accent-lavender-700 cursor-pointer" />
+            <div>
+              <span class="font-display font-bold text-sm sm:text-base text-lavender-950 block">
+                Filtra candidatos de empleo, califica exámenes o decide acceso a créditos/salud
+              </span>
+              <span class="text-xs text-lavender-800/80">
+                Ej. cribado automático de CVs, scoring bancario o triaje clínico.
+              </span>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3.5 p-4 rounded-2xl bg-white/90 hover:bg-lavender-100/70 border border-lavender-200 cursor-pointer transition-colors">
+            <input type="checkbox" id="chk-transparency" onchange="evaluateProject()" checked class="mt-1 w-5 h-5 rounded accent-lavender-700 cursor-pointer" />
+            <div>
+              <span class="font-display font-bold text-sm sm:text-base text-lavender-950 block">
+                Interactúa directamente con personas (chatbot) o genera imagen/audio/vídeo/texto sintético
+              </span>
+              <span class="text-xs text-lavender-800/80">
+                Ej. asistente conversacional de soporte, generador de avatares o noticias redactadas con LLM.
+              </span>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3.5 p-4 rounded-2xl bg-white/90 hover:bg-lavender-100/70 border border-lavender-200 cursor-pointer transition-colors">
+            <input type="checkbox" id="chk-gpai" onchange="evaluateProject()" class="mt-1 w-5 h-5 rounded accent-lavender-700 cursor-pointer" />
+            <div>
+              <span class="font-display font-bold text-sm sm:text-base text-lavender-950 block">
+                Estás entrenando desde cero un modelo fundacional / LLM propio para distribuirlo
+              </span>
+              <span class="text-xs text-lavender-800/80">
+                Ojo: usar una API comercial existente (OpenAI, Gemini, Mistral) te convierte en <em>Deployer</em>, no en proveedor GPAI.
+              </span>
+            </div>
+          </label>
+        </div>
+
+        <!-- Resultado Dinámico (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col justify-between rounded-3xl bg-gradient-to-br from-lavender-900 to-lavender-950 text-white p-6 sm:p-7 shadow-xl">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-lavender-300">
+                Resultado del diagnóstico
+              </span>
+              <span id="diag-pill" class="px-3 py-1 rounded-full text-xs font-bold bg-lavender-500/30 text-lavender-100 border border-lavender-400/40">
+                Nivel: Transparencia
+              </span>
+            </div>
+
+            <h3 id="diag-title" class="font-display font-extrabold text-xl sm:text-2xl text-white">
+              👁️ Debes aplicar reglas de Transparencia (Art. 50)
+            </h3>
+
+            <p id="diag-desc" class="mt-3 text-xs sm:text-sm text-lavender-200 leading-relaxed">
+              Tu proyecto es perfectamente viable hoy, pero no puedes ocultar que hay una IA detrás ni generar multimedia sintética sin marcarla.
+            </p>
+
+            <div class="mt-5 pt-4 border-t border-lavender-800">
+              <span class="text-xs font-bold uppercase tracking-wider text-lavender-300 block mb-2.5">
+                Checklist mínimo para tu demo:
+              </span>
+              <ul id="diag-tasks" class="space-y-2 text-xs sm:text-sm text-lavender-100">
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-400 font-bold">✓</span>
+                  <span>Añade un aviso claro en la UI: <em>"Estás hablando con un asistente de IA"</em>.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-400 font-bold">✓</span>
+                  <span>Etiqueta audios/imágenes/vídeos generados (metadatos C2PA/watermarking).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-400 font-bold">✓</span>
+                  <span>Documenta en el README qué modelo usas y sus limitaciones.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <button type="button" onclick="resetChecklist()" class="mt-6 w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-lavender-100 text-xs font-semibold transition-colors">
+            Reiniciar selección
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-lavender-200/80 bg-white/70 backdrop-blur-md py-8 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-lavender-800">
+      <div>
+        <span class="font-display font-bold text-lavender-950">Infografía Práctica · Ley de IA de la Unión Europea</span>
+        <span class="block sm:inline sm:ml-2 text-lavender-700">Basado en el Reglamento (UE) 2024/1689 y el Ómnibus Digital (UE) 2026/1744.</span>
+      </div>
+      <div class="flex items-center gap-3 no-print">
+        <a href="#inicio" class="px-3.5 py-2 rounded-xl bg-lavender-100 hover:bg-lavender-200 text-lavender-900 font-semibold transition-colors">
+          Volver arriba ↑
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT INTERACTIVO + GSAP ==================== -->
+  <script>
+    // Datos de los Roles (Bloque 1)
+    const ROLES_DATA = {
+      provider: {
+        badge: 'Tu deber clave como Proveedor',
+        text: 'Si creas un sistema de Alto Riesgo o un modelo GPAI, debes documentar cómo funciona, evaluar sesgos, garantizar ciberseguridad y entregar instrucciones claras a quienes integren tu tecnología.'
+      },
+      deployer: {
+        badge: 'Tu deber clave como Responsable de Despliegue',
+        text: 'Aunque uses una API de terceros, tú eres responsable de informar a tus usuarios si hablan con una IA, supervisar decisiones sensibles y usar el sistema conforme a sus instrucciones.'
+      },
+      distributor: {
+        badge: 'Tu deber clave como Importador / Distribuidor',
+        text: 'Debes verificar que el sistema traído a la UE cuenta con su documentación de conformidad y marcado CE antes de comercializarlo, sin alterar su finalidad prevista.'
+      }
+    };
+
+    function selectRole(roleKey) {
+      const cards = ['provider', 'deployer', 'distributor'];
+      cards.forEach((key) => {
+        const el = document.getElementById(`role-card-${key}`);
+        if (key === roleKey) {
+          el.classList.remove('glass-card', 'border-transparent');
+          el.classList.add('glass-card-strong', 'border-lavender-600');
+        } else {
+          el.classList.remove('glass-card-strong', 'border-lavender-600');
+          el.classList.add('glass-card', 'border-transparent');
+        }
+      });
+
+      const info = ROLES_DATA[roleKey];
+      const banner = document.getElementById('role-detail-banner');
+      document.getElementById('role-detail-badge').textContent = info.badge;
+      document.getElementById('role-detail-text').textContent = info.text;
+
+      gsap.fromTo(banner, { opacity: 0.75, y: 6 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' });
+    }
+
+    // Datos de los 4 Niveles de Riesgo (Bloque 2)
+    const RISK_LEVELS = [
+      {
+        badge: 'Prohibido desde feb 2025 (+ ampliación dic 2026)',
+        badgeClass: 'bg-rose-100 text-rose-700',
+        codeTag: 'Art. 5 · Prácticas Prohibidas',
+        title: '🚫 Riesgo Inaceptable',
+        summary: 'Sistemas que atentan contra derechos fundamentales, manipulan el comportamiento humano o clasifican a las personas de forma discriminatoria. No se pueden desarrollar ni desplegar en la UE.',
+        icon: '✕',
+        iconClass: 'text-rose-500 font-bold',
+        examples: [
+          'App de webcam en oficina o aula que detecta emociones para evaluar rendimiento o atención.',
+          'Generador de deepfakes íntimos sin consentimiento o scraping masivo de rostros en internet.',
+          'Sistema de "social scoring" ciudadano o manipulación subliminal de colectivos vulnerables.'
+        ],
+        action: 'Descartar la idea desde el diseño. Ninguna medida técnica lo hace legal.'
+      },
+      {
+        badge: 'Obligatorio en dic 2027 (Anexo III) y ago 2028 (Anexo I)',
+        badgeClass: 'bg-amber-100 text-amber-800',
+        codeTag: 'Arts. 6–15 · Sistemas de Alto Riesgo',
+        title: '⚠️ Alto Riesgo',
+        summary: 'Sistemas permitidos, pero sometidos a controles estrictos porque afectan a la salud, seguridad, carrera profesional o derechos básicos de las personas.',
+        icon: '!',
+        iconClass: 'text-amber-600 font-bold',
+        examples: [
+          'Bot de RRHH que filtra y puntúa currículums automáticamente antes de una entrevista.',
+          'Algoritmo que corrige exámenes oficiales o decide quién obtiene una beca o un préstamo.',
+          'IA integrada en dispositivos médicos, vehículos autónomos o infraestructuras críticas.'
+        ],
+        action: 'Exige gestión de riesgos, datasets limpios sin sesgos, logs automáticos y supervisión humana real.'
+      },
+      {
+        badge: 'Ya en vigor desde el 2 de agosto de 2026',
+        badgeClass: 'bg-lavender-200 text-lavender-900',
+        codeTag: 'Art. 50 · Obligaciones de Transparencia',
+        title: '👁️ Riesgo de Transparencia',
+        summary: 'Sistemas donde el principal peligro es el engaño o la confusión: el usuario tiene derecho a saber que está interactuando con una máquina o consumiendo contenido artificial.',
+        icon: 'i',
+        iconClass: 'text-lavender-700 font-bold',
+        examples: [
+          'Chatbot de atención al cliente en una web (salvo que sea obvio por el contexto).',
+          'Generadores de imagen, audio o vídeo con IA: requieren marca técnica legible por máquina.',
+          'Deepfakes creativos o informativos: deben incluir una etiqueta visible para el usuario.'
+        ],
+        action: 'Añade avisos claros en la interfaz y metadatos/watermarks en contenido sintético.'
+      },
+      {
+        badge: 'Sin obligaciones adicionales (aplica Art. 4 de alfabetización)',
+        badgeClass: 'bg-emerald-100 text-emerald-800',
+        codeTag: 'Uso Libre · Códigos de Conducta Voluntarios',
+        title: '✅ Riesgo Mínimo o Nulo',
+        summary: 'La inmensa mayoría de aplicaciones cotidianas de IA entran aquí. No tienen cargas regulatorias extra bajo la Ley de IA, aunque siguen aplicando normas generales como el RGPD.',
+        icon: '✓',
+        iconClass: 'text-emerald-600 font-bold',
+        examples: [
+          'Filtros inteligentes de correo spam o autocompletado de código en tu IDE.',
+          'Sistemas de recomendación de películas, música o productos en un e-commerce.',
+          'NPCs en videojuegos, clasificadores de inventario o buscadores semánticos internos.'
+        ],
+        action: 'Desarrolla con libertad aplicando buenas prácticas de privacidad (RGPD) y seguridad.'
+      }
+    ];
+
+    let currentRiskIndex = 0;
+
+    function activateRiskLevel(index, animatePanel = true) {
+      if (index < 0 || index >= RISK_LEVELS.length) return;
+      currentRiskIndex = index;
+      const data = RISK_LEVELS[index];
+
+      // Actualizar escalones de la pirámide
+      document.querySelectorAll('.pyramid-tier').forEach((tier, idx) => {
+        if (idx === index) {
+          tier.classList.add('is-active');
+          tier.classList.remove('is-dimmed');
+        } else {
+          tier.classList.remove('is-active');
+          tier.classList.add('is-dimmed');
+        }
+      });
+
+      // Actualizar puntos indicadores
+      document.querySelectorAll('.tier-dot').forEach((dot, idx) => {
+        if (idx === index) {
+          dot.classList.remove('w-2.5', 'bg-lavender-300');
+          dot.classList.add('w-7', 'bg-lavender-600');
+        } else {
+          dot.classList.remove('w-7', 'bg-lavender-600');
+          dot.classList.add('w-2.5', 'bg-lavender-300');
+        }
+      });
+
+      // Actualizar contenido del panel derecho
+      const badgeEl = document.getElementById('risk-badge');
+      badgeEl.textContent = data.badge;
+      badgeEl.className = `px-3 py-1 rounded-full text-xs font-bold ${data.badgeClass}`;
+
+      document.getElementById('risk-code-tag').textContent = data.codeTag;
+      document.getElementById('risk-title').textContent = data.title;
+      document.getElementById('risk-summary').textContent = data.summary;
+      document.getElementById('risk-action').textContent = data.action;
+
+      const listEl = document.getElementById('risk-examples');
+      listEl.innerHTML = data.examples.map((item) => `
+        <li class="flex items-start gap-2">
+          <span class="${data.iconClass}">${data.icon}</span>
+          <span>${item}</span>
+        </li>
+      `).join('');
+
+      if (animatePanel) {
+        const panel = document.getElementById('risk-detail-panel');
+        gsap.fromTo(panel, { opacity: 0.7, y: 8 }, { opacity: 1, y: 0, duration: 0.32, ease: 'power2.out' });
+      }
+    }
+
+    function stepRiskLevel(delta) {
+      const next = (currentRiskIndex + delta + RISK_LEVELS.length) % RISK_LEVELS.length;
+      activateRiskLevel(next, true);
+    }
+
+    // Filtro de Línea de Tiempo (Bloque 3)
+    function filterTimeline(filter) {
+      document.querySelectorAll('.tl-filter-btn').forEach((btn) => {
+        if (btn.dataset.tlFilter === filter) {
+          btn.classList.add('bg-lavender-700', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-lavender-900', 'hover:bg-white/60');
+        } else {
+          btn.classList.remove('bg-lavender-700', 'text-white', 'shadow-sm');
+          btn.classList.add('text-lavender-900', 'hover:bg-white/60');
+        }
+      });
+
+      document.querySelectorAll('.timeline-item').forEach((item) => {
+        const show = filter === 'all' || item.dataset.status === filter;
+        if (show) {
+          item.classList.remove('hidden');
+          gsap.fromTo(item, { y: 12 }, { y: 0, duration: 0.35, ease: 'power2.out' });
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+    }
+
+    // Diagnóstico Interactivo de Proyecto (Bloque 4)
+    function evaluateProject() {
+      const prohibited = document.getElementById('chk-prohibited').checked;
+      const highrisk = document.getElementById('chk-highrisk').checked;
+      const transparency = document.getElementById('chk-transparency').checked;
+      const gpai = document.getElementById('chk-gpai').checked;
+
+      const pill = document.getElementById('diag-pill');
+      const title = document.getElementById('diag-title');
+      const desc = document.getElementById('diag-desc');
+      const tasks = document.getElementById('diag-tasks');
+
+      if (prohibited) {
+        pill.textContent = 'Nivel: Inaceptable';
+        pill.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-500/30 text-rose-200 border border-rose-400/50';
+        title.textContent = '🚫 Alto ahí: Uso Prohibido en la UE';
+        desc.textContent = 'Las funcionalidades marcadas entran en el artículo 5 (prácticas prohibidas). Debes rediseñar el alcance antes de publicarlo o presentarlo como producto.';
+        tasks.innerHTML = `
+          <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span><span>Elimina el reconocimiento de emociones en entornos laborales/educativos.</span></li>
+          <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span><span>Bloquea cualquier generación de deepfakes no consentidos o scoring social.</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>Reorienta el proyecto hacia asistencia neutral o analítica agregada anónima.</span></li>
+        `;
+        return;
+      }
+
+      if (highrisk) {
+        pill.textContent = 'Nivel: Alto Riesgo';
+        pill.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-500/30 text-amber-200 border border-amber-400/50';
+        title.textContent = '⚠️ Proyecto de Alto Riesgo (Anexo III)';
+        desc.textContent = 'Al afectar a empleo, educación o acceso a servicios esenciales, tendrás obligaciones estrictas de gobernanza y supervisión humana (exigibles plenamente en dic 2027).';
+        tasks.innerHTML = `
+          <li class="flex items-start gap-2"><span class="text-amber-300 font-bold">✓</span><span>Garantiza <strong>Human-in-the-loop</strong>: que la IA recomiende, pero decida una persona.</span></li>
+          <li class="flex items-start gap-2"><span class="text-amber-300 font-bold">✓</span><span>Audita tus datasets para evitar sesgos de género, edad u origen.</span></li>
+          <li class="flex items-start gap-2"><span class="text-amber-300 font-bold">✓</span><span>Guarda logs trazables y documenta la arquitectura y métricas del modelo.</span></li>
+          ${transparency ? '<li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>Avisa también al usuario de que interactúa con IA (Art. 50).</span></li>' : ''}
+        `;
+        return;
+      }
+
+      if (gpai) {
+        pill.textContent = 'Modelo GPAI';
+        pill.className = 'px-3 py-1 rounded-full text-xs font-bold bg-purple-500/30 text-purple-200 border border-purple-400/50';
+        title.textContent = '🧠 Proveedor de Modelo de Uso General';
+        desc.textContent = 'Entrenar un modelo fundacional propio activa las reglas de modelos GPAI (en vigor desde agosto de 2025).';
+        tasks.innerHTML = `
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>Publica un resumen detallado de los datos usados para entrenar el modelo.</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>Implementa una política de respeto a los derechos de autor (opt-out de minería de datos).</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>Entrega una Model Card técnica para quienes integren tu modelo.</span></li>
+        `;
+        return;
+      }
+
+      if (transparency) {
+        pill.textContent = 'Nivel: Transparencia';
+        pill.className = 'px-3 py-1 rounded-full text-xs font-bold bg-lavender-500/30 text-lavender-100 border border-lavender-400/40';
+        title.textContent = '👁️ Debes aplicar reglas de Transparencia (Art. 50)';
+        desc.textContent = 'Tu proyecto es perfectamente viable hoy, pero no puedes ocultar que hay una IA detrás ni generar multimedia sintética sin marcarla.';
+        tasks.innerHTML = `
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>Añade un aviso claro en la UI: <em>"Estás hablando con un asistente de IA"</em>.</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>Etiqueta audios/imágenes/vídeos generados (metadatos C2PA/watermarking).</span></li>
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>Documenta en el README qué modelo usas y sus limitaciones.</span></li>
+        `;
+        return;
+      }
+
+      pill.textContent = 'Nivel: Riesgo Mínimo';
+      pill.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/30 text-emerald-200 border border-emerald-400/50';
+      title.textContent = '✅ Vía libre · Riesgo Mínimo';
+      desc.textContent = 'Tu aplicación no tiene cargas específicas bajo la Ley de IA. Céntrate en construir un buen producto respetando privacidad y seguridad.';
+      tasks.innerHTML = `
+        <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>Cumple el RGPD si tratas datos personales de usuarios.</span></li>
+        <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>Incluye en tu equipo formación básica sobre uso responsable de IA (Art. 4).</span></li>
+        <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>¡Listo para desplegar y presentar en tu Demo Day!</span></li>
+      `;
+    }
+
+    function resetChecklist() {
+      document.getElementById('chk-prohibited').checked = false;
+      document.getElementById('chk-highrisk').checked = false;
+      document.getElementById('chk-transparency').checked = false;
+      document.getElementById('chk-gpai').checked = false;
+      evaluateProject();
+    }
+
+    // Inicialización de GSAP + ScrollTrigger ("trigger_roll" estilo Apple)
+    window.addEventListener('DOMContentLoaded', () => {
+      gsap.registerPlugin(ScrollTrigger);
+
+      // 1. Animación inicial del Hero
+      gsap.from('.hero-reveal', {
+        y: 26,
+        duration: 0.75,
+        stagger: 0.12,
+        ease: 'power3.out'
+      });
+
+      // 2. Barra de progreso superior vinculada al scroll total
+      gsap.to('#scroll-progress-bar', {
+        width: '100%',
+        ease: 'none',
+        scrollTrigger: {
+          trigger: document.body,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.15
+        }
+      });
+
+      // 3. Animación de entrada de tarjetas de Roles
+      gsap.from('.reveal-card', {
+        y: 30,
+        duration: 0.65,
+        stagger: 0.14,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '#roles',
+          start: 'top 78%',
+          once: true
+        }
+      });
+
+      // 4. Efecto Apple Scroll-Telling (Pin + Scrub) en la Pirámide de Riesgos (solo en pantallas amplias para comodidad táctil)
+      ScrollTrigger.matchMedia({
+        '(min-width: 1024px)': function () {
+          let lastStep = -1;
+          ScrollTrigger.create({
+            trigger: '#pyramid-pin-wrapper',
+            start: 'center center',
+            end: '+=1300',
+            pin: true,
+            pinSpacing: true,
+            scrub: 0.4,
+            onUpdate: (self) => {
+              const step = Math.min(3, Math.floor(self.progress * 4));
+              if (step !== lastStep) {
+                lastStep = step;
+                activateRiskLevel(step, true);
+              }
+            }
+          });
+        }
+      });
+
+      // 5. Animación escalonada de la línea de tiempo
+      gsap.utils.toArray('.timeline-item').forEach((item) => {
+        gsap.from(item, {
+          y: 24,
+          duration: 0.55,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: item,
+            start: 'top 86%',
+            once: true
+          }
+        });
+      });
+
+      // 6. Indicador activo de secciones en navegación superior y puntos laterales
+      const sections = ['inicio', 'roles', 'piramide', 'roadmap', 'checklist'];
+      sections.forEach((secId) => {
+        const el = document.getElementById(secId);
+        if (!el) return;
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top 45%',
+          end: 'bottom 45%',
+          onToggle: (self) => {
+            if (self.isActive) {
+              document.querySelectorAll('.nav-pill').forEach((pill) => {
+                if (pill.dataset.nav === secId) {
+                  pill.classList.add('bg-lavender-700', 'text-white');
+                  pill.classList.remove('text-lavender-800');
+                } else {
+                  pill.classList.remove('bg-lavender-700', 'text-white');
+                  pill.classList.add('text-lavender-800');
+                }
+              });
+
+              document.querySelectorAll('.side-dot').forEach((dot) => {
+                const circle = dot.querySelector('span:last-child');
+                if (dot.dataset.dot === secId) {
+                  circle.classList.remove('bg-lavender-300', 'w-2.5', 'h-2.5');
+                  circle.classList.add('bg-lavender-700', 'w-3.5', 'h-3.5');
+                } else {
+                  circle.classList.remove('bg-lavender-700', 'w-3.5', 'h-3.5');
+                  circle.classList.add('bg-lavender-300', 'w-2.5', 'h-2.5');
+                }
+              });
+            }
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
