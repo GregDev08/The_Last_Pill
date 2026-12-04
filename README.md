@@ -4,4 +4,4 @@ Guía práctica en español para explorar los niveles de riesgo, las responsabil
 
 ## GitHub Pages
 
-URL pública: _(pendiente de publicación)_
+**URL pública:** https://gregdev08.github.io/The_Last_Pill/
